@@ -1,0 +1,30 @@
+@model Member
+
+<form asp-action="@(Model.Id == 0 ? "Create" : "Edit")" asp-route-id="@(Model.Id == 0 ? null : Model.Id.ToString())" method="post">
+    <div class="text-danger" asp-validation-summary="All"></div>
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group mb-3">
+        <label asp-for="FullName"></label>
+        <input class="form-control" asp-for="FullName" />
+        <span class="text-danger" asp-validation-for="FullName"></span>
+    </div>
+    <div class="form-group mb-3">
+        <label asp-for="Email"></label>
+        <input class="form-control" asp-for="Email" />
+        <span class="text-danger" asp-validation-for="Email"></span>
+    </div>
+    <div class="form-group mb-3">
+        <label asp-for="Phone"></label>
+        <input class="form-control" asp-for="Phone" />
+        <span class="text-danger" asp-validation-for="Phone"></span>
+    </div>
+    <div class="form-group mb-3">
+        <label asp-for="JoinDate"></label>
+        <input class="form-control" asp-for="JoinDate" type="date" />
+        <span class="text-danger" asp-validation-for="JoinDate"></span>
+    </div>
+
+    <button class="btn btn-success" type="submit">Save</button>
+    <a class="btn btn-secondary" asp-action="Index">Back</a>
+</form>

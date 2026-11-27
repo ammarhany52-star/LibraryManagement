@@ -1,0 +1,14 @@
+@{ ViewData["Title"] = "Home"; }
+
+<div class="text-center mt-4">
+    <h1 class="display-4"><i class="fa-solid fa-book"></i> Library Management</h1>
+    <p class="lead">Manage books, authors, members and loans in one place.</p>
+</div>
+
+<div class="row mt-4 g-3">
+    <div class="col-md-4"><a asp-controller="Books" asp-action="Index" class="btn btn-outline-primary w-100 py-4"><i class="fa-solid fa-book fa-lg"></i><br />Books</a></div>
+    <div class="col-md-4"><a asp-controller="Authors" asp-action="Index" class="btn btn-outline-primary w-100 py-4"><i class="fa-solid fa-pen-nib fa-lg"></i><br />Authors</a></div>
+    <div class="col-md-4"><a asp-controller="Categories" asp-action="Index" class="btn btn-outline-primary w-100 py-4"><i class="fa-solid fa-tags fa-lg"></i><br />Categories</a></div>
+    <div class="col-md-6"><a asp-controller="Members" asp-action="Index" class="btn btn-outline-primary w-100 py-4"><i class="fa-solid fa-users fa-lg"></i><br />Members</a></div>
+    <div class="col-md-6"><a asp-controller="Loans" asp-action="Index" class="btn btn-outline-primary w-100 py-4"><i class="fa-solid fa-right-left fa-lg"></i><br />Loans</a></div>
+</div>

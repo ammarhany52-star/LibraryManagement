@@ -1,0 +1,36 @@
+@model PaginatedList<Member>
+@{ ViewData["Title"] = "Members"; }
+
+<partial name="_Alerts" />
+
+<div class="d-flex justify-content-between align-items-center mt-3">
+    <h2>Members</h2>
+    <a asp-action="Create" class="btn btn-outline-primary"><i class="fa-solid fa-plus"></i> New Member</a>
+</div>
+<partial name="_SearchBox" />
+
+@if (Model.Any())
+{
+    <table class="table table-striped table-hover mt-3">
+        <thead>
+            <tr><th>Full Name</th><th>Email</th><th>Phone</th><th>Join Date</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var member in Model)
+            {
+                <tr>
+                    <td>@member.FullName</td>
+                    <td>@member.Email</td>
+                    <td>@member.Phone</td>
+                    <td>@member.JoinDate.ToString("yyyy-MM-dd")</td>
+                    <partial name="_RowActions" model="member.Id" />
+                </tr>
+            }
+        </tbody>
+    </table>
+    <partial name="_Pagination" model="Model" />
+}
+else
+{
+    <div class="alert alert-warning mt-4">No members found.</div>
+}

@@ -1,0 +1,34 @@
+@model PaginatedList<Author>
+@{ ViewData["Title"] = "Authors"; }
+
+<partial name="_Alerts" />
+
+<div class="d-flex justify-content-between align-items-center mt-3">
+    <h2>Authors</h2>
+    <a asp-action="Create" class="btn btn-outline-primary"><i class="fa-solid fa-plus"></i> New Author</a>
+</div>
+<partial name="_SearchBox" />
+
+@if (Model.Any())
+{
+    <table class="table table-striped table-hover mt-3">
+        <thead>
+            <tr><th>Name</th><th>Bio</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var author in Model)
+            {
+                <tr>
+                    <td>@author.Name</td>
+                    <td>@author.Bio</td>
+                    <partial name="_RowActions" model="author.Id" />
+                </tr>
+            }
+        </tbody>
+    </table>
+    <partial name="_Pagination" model="Model" />
+}
+else
+{
+    <div class="alert alert-warning mt-4">No authors found.</div>
+}

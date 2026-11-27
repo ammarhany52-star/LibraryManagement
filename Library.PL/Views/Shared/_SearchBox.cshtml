@@ -1,0 +1,8 @@
+<form asp-action="Index" method="get" class="d-flex gap-2">
+    <input type="text" name="search" value="@(ViewBag.Search as string)" class="form-control" placeholder="Search..." />
+    <button type="submit" class="btn btn-outline-secondary"><i class="fa-solid fa-magnifying-glass"></i></button>
+    @if (!string.IsNullOrWhiteSpace(ViewBag.Search as string))
+    {
+        <a asp-action="Index" class="btn btn-outline-dark">Clear</a>
+    }
+</form>

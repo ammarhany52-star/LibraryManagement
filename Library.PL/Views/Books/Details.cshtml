@@ -1,0 +1,24 @@
+@model Book
+@{ ViewData["Title"] = "Book Details"; }
+
+<h1>@Model.Title</h1>
+
+<dl class="row mt-3">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.ISBN)</dt>
+    <dd class="col-sm-9">@Model.ISBN</dd>
+
+    <dt class="col-sm-3">Author</dt>
+    <dd class="col-sm-9">@Model.Author?.Name</dd>
+
+    <dt class="col-sm-3">Category</dt>
+    <dd class="col-sm-9">@Model.Category?.Name</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.PublishedYear)</dt>
+    <dd class="col-sm-9">@Model.PublishedYear</dd>
+
+    <dt class="col-sm-3">Copies</dt>
+    <dd class="col-sm-9">@Model.AvailableCopies available of @Model.TotalCopies</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-warning">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back</a>

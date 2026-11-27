@@ -1,0 +1,48 @@
+@model Book
+
+<form asp-action="@(Model.Id == 0 ? "Create" : "Edit")" asp-route-id="@(Model.Id == 0 ? null : Model.Id.ToString())" method="post">
+    <div class="text-danger" asp-validation-summary="All"></div>
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group mb-3">
+        <label asp-for="Title"></label>
+        <input class="form-control" asp-for="Title" />
+        <span class="text-danger" asp-validation-for="Title"></span>
+    </div>
+    <div class="form-group mb-3">
+        <label asp-for="ISBN"></label>
+        <input class="form-control" asp-for="ISBN" />
+        <span class="text-danger" asp-validation-for="ISBN"></span>
+    </div>
+    <div class="row">
+        <div class="form-group col-md-6 mb-3">
+            <label asp-for="AuthorId"></label>
+            <select class="form-select" asp-for="AuthorId" asp-items="@((SelectList)ViewBag.Authors)">
+                <option value="0">-- Select author --</option>
+            </select>
+            <span class="text-danger" asp-validation-for="AuthorId"></span>
+        </div>
+        <div class="form-group col-md-6 mb-3">
+            <label asp-for="CategoryId"></label>
+            <select class="form-select" asp-for="CategoryId" asp-items="@((SelectList)ViewBag.Categories)">
+                <option value="0">-- Select category --</option>
+            </select>
+            <span class="text-danger" asp-validation-for="CategoryId"></span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="form-group col-md-6 mb-3">
+            <label asp-for="PublishedYear"></label>
+            <input class="form-control" asp-for="PublishedYear" />
+            <span class="text-danger" asp-validation-for="PublishedYear"></span>
+        </div>
+        <div class="form-group col-md-6 mb-3">
+            <label asp-for="TotalCopies"></label>
+            <input class="form-control" asp-for="TotalCopies" />
+            <span class="text-danger" asp-validation-for="TotalCopies"></span>
+        </div>
+    </div>
+
+    <button class="btn btn-success" type="submit">Save</button>
+    <a class="btn btn-secondary" asp-action="Index">Back</a>
+</form>

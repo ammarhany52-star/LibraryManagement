@@ -1,0 +1,49 @@
+@model PaginatedList<Book>
+@{ ViewData["Title"] = "Books"; }
+
+<partial name="_Alerts" />
+
+<div class="d-flex justify-content-between align-items-center mt-3">
+    <h2>Books</h2>
+    <a asp-action="Create" class="btn btn-outline-primary"><i class="fa-solid fa-plus"></i> New Book</a>
+</div>
+<partial name="_SearchBox" />
+
+@if (Model.Any())
+{
+    <table class="table table-striped table-hover mt-3">
+        <thead>
+            <tr><th>Title</th><th>ISBN</th><th>Author</th><th>Category</th><th>Year</th><th>Available</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var book in Model)
+            {
+                <tr>
+                    <td>@book.Title</td>
+                    <td>@book.ISBN</td>
+                    <td>@book.Author?.Name</td>
+                    <td>@book.Category?.Name</td>
+                    <td>@book.PublishedYear</td>
+                    <td>
+                        <span class="badge @(book.AvailableCopies > 0 ? "bg-success" : "bg-danger")">
+                            @book.AvailableCopies / @book.TotalCopies
+                        </span>
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Details" asp-route-id="@book.Id" class="btn btn-sm btn-outline-success"><i class="fa-solid fa-eye"></i> Details</a>
+                        <a asp-action="Edit" asp-route-id="@book.Id" class="btn btn-sm btn-outline-warning"><i class="fa-solid fa-edit"></i> Edit</a>
+                        <form asp-action="Delete" asp-route-id="@book.Id" method="post" class="d-inline"
+                              onsubmit="return confirm('Are you sure you want to delete this book?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i> Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <partial name="_Pagination" model="Model" />
+}
+else
+{
+    <div class="alert alert-warning mt-4">No books found.</div>
+}

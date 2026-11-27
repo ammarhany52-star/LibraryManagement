@@ -1,0 +1,68 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+.error-page {
+    padding: 5rem 1rem;
+}
+
+.error-page__code {
+    color: #536ac3;
+    font-size: clamp(5rem, 18vw, 10rem);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 1rem;
+}
+
+.error-page__image-wrapper {
+    max-width: 32rem;
+    margin: 1.5rem auto;
+}
+
+.error-page__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    box-shadow: 0 1rem 2.5rem rgba(83, 106, 195, 0.18);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.error-page__image:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 1.25rem 3rem rgba(83, 106, 195, 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .error-page__image {
+        transition: none;
+    }
+}
